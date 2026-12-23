@@ -40,12 +40,29 @@ uv run random_agent.py          # score moyen sur 1000 parties
 uv run random_agent.py --voir   # une partie, détaillée pas à pas dans le Terminal
 ```
 
+## IA qui apprend (DQN)
+
+```bash
+uv run train.py              # entraîne l'IA, environ une minute, et garde le meilleur réseau
+uv run dqn_agent.py          # score moyen sur 100 parties
+uv run dqn_agent.py --voir   # regarder l'IA jouer, avec ses notes pour chaque action
+```
+
+Elle atteint environ 20 pommes par partie. Le réseau est enregistré dans `runs/`, qui reste sur ce Mac.
+Relancer `train.py` le remplace ; pour garder les deux : `uv run train.py --graine 1 --modele runs/essai1.pt`
+
+Comment ça marche, avec des exemples : [DQN.md](DQN.md)
+
 ## Fichiers
 
 - `game.py` : les règles du jeu, sans affichage
 - `play.py` : la fenêtre et le clavier
 - `env.py` : le jeu vu par l'IA (état, actions, récompenses), au format Gymnasium
 - `random_agent.py` : l'agent qui joue au hasard
+- `dqn.py` : le réseau de neurones, le replay buffer et la règle d'apprentissage
+- `train.py` : la boucle d'entraînement
+- `dqn_agent.py` : l'IA entraînée, à mesurer ou à regarder
+- `viewer.py` : la fenêtre pour regarder un agent jouer
 - `tests/` : à lancer avec `uv run pytest`
 
 ## Supprimer le jeu du Mac
