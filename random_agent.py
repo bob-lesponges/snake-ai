@@ -7,7 +7,7 @@ uv run random_agent.py --voir   montre une partie, pas à pas
 import argparse
 import statistics
 
-from env import ACTION_NAMES, STATE_NAMES, SnakeEnv
+from env import SnakeEnv
 
 
 def play_episode(env: SnakeEnv, seed: int | None = None) -> tuple[int, int, bool]:
@@ -37,55 +37,6 @@ def measure(episodes: int, seed: int) -> None:
     print(f"Arrêtées par la limite : {sum(r[2] for r in results)}")
 
 
-def watch(speed: float, seed: int | None) -> None:
-    """Montre une partie dans la fenêtre du jeu et la détaille dans le Terminal."""
-    import pygame
-
-    from play import App
-
-    env = SnakeEnv()
-    state, _ = env.reset(seed=seed)
-    env.action_space.seed(seed)
-
-    pygame.init()
-    try:
-        app = App(speed)
-        app.game = env.game
-        app.started = True
-        clock = pygame.time.Clock()
-        elapsed, step, total, done = 0.0, 0, 0.0, False
-        while True:
-            for event in pygame.event.get():
-                if event.type == pygame.QUIT:
-                    return
-                if event.type == pygame.KEYDOWN:
-                    if event.key == pygame.K_ESCAPE:
-                        return
-                    if event.key == pygame.K_RETURN and done:
-                        state, _ = env.reset()
-                        elapsed, step, total, done = 0.0, 0, 0.0, False
-            elapsed += clock.tick(60)
-            if not done and elapsed >= app.step_ms:
-                elapsed = 0.0
-                step += 1
-                seen = [name for name, value in zip(STATE_NAMES, state) if value]
-                action = env.action_space.sample()
-                state, reward, terminated, truncated, info = env.step(action)
-                total += reward
-                app.best = max(app.best, info["score"])
-                done = terminated or truncated
-                print(f"Pas {step}")
-                print(f"  état       : {', '.join(seen)}")
-                print(f"  action     : {ACTION_NAMES[action]}")
-                print(f"  récompense : {reward:+.0f}")
-                if done:
-                    print(f"Partie finie : score {info['score']}, "
-                          f"total des récompenses {total:+.0f}")
-            app.draw()
-    finally:
-        pygame.quit()
-
-
 def main() -> None:
     parser = argparse.ArgumentParser(description="Agent aléatoire pour Snake")
     parser.add_argument("--parties", type=int, default=1000)
@@ -99,7 +50,11 @@ def main() -> None:
         parser.error("--vitesse doit être supérieure à 0")
 
     if args.voir:
-        watch(args.vitesse, args.graine)
+        from viewer import watch
+
+        env = SnakeEnv()
+        env.action_space.seed(args.graine)
+        watch(env, lambda state: env.action_space.sample(), args.vitesse, args.graine)
     else:
         measure(args.parties, 0 if args.graine is None else args.graine)
 
