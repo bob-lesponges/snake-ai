@@ -53,6 +53,22 @@ Relancer `train.py` le remplace ; pour garder les deux : `uv run train.py --grai
 
 Comment ça marche, avec des exemples : [DQN.md](DQN.md)
 
+## Notebooks : apprendre en complétant le code
+
+Un notebook mélange des explications et du code à exécuter. Dans chaque exercice, tu remplaces les `...`, puis une vérification te dit si c'est bon.
+
+```bash
+uv run jupyter lab notebooks/1.5_stable_baselines3.ipynb
+```
+
+La page s'ouvre dans le navigateur, mais tout tourne sur ce Mac. Pour arrêter : enregistrer avec Cmd + S, puis Ctrl + C deux fois dans le Terminal.
+
+| Notebook | Sujet |
+|---|---|
+| `1.5_stable_baselines3.ipynb` | Refaire l'IA avec la bibliothèque Stable-Baselines3 et la comparer à `dqn.py`. Demande d'abord `uv run train.py` |
+
+Les solutions, avec leurs résultats, sont dans `notebooks/solutions/`.
+
 ## Fichiers
 
 - `game.py` : les règles du jeu, sans affichage
@@ -63,6 +79,7 @@ Comment ça marche, avec des exemples : [DQN.md](DQN.md)
 - `train.py` : la boucle d'entraînement
 - `dqn_agent.py` : l'IA entraînée, à mesurer ou à regarder
 - `viewer.py` : la fenêtre pour regarder un agent jouer
+- `notebooks/` : les exercices, leurs vérifications (`verif.py`) et les solutions
 - `tests/` : à lancer avec `uv run pytest`
 
 ## Supprimer le jeu du Mac
