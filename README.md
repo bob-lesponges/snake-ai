@@ -31,10 +31,21 @@ Au premier lancement, uv installe Python 3.13 s'il manque et crée `.venv` dans 
 
 Pour aller plus vite (6 cases par seconde par défaut) : `uv run play.py --vitesse 10`
 
+## Agent aléatoire
+
+Il joue au hasard et donne le score à battre : environ 0,17 pomme par partie.
+
+```bash
+uv run random_agent.py          # score moyen sur 1000 parties
+uv run random_agent.py --voir   # une partie, détaillée pas à pas dans le Terminal
+```
+
 ## Fichiers
 
 - `game.py` : les règles du jeu, sans affichage
 - `play.py` : la fenêtre et le clavier
+- `env.py` : le jeu vu par l'IA (état, actions, récompenses), au format Gymnasium
+- `random_agent.py` : l'agent qui joue au hasard
 - `tests/` : à lancer avec `uv run pytest`
 
 ## Supprimer le jeu du Mac
