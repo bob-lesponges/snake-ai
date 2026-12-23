@@ -4,7 +4,10 @@ version = "0.1.0"
 description = "Un Snake, puis une IA qui apprend à y jouer"
 readme = "README.md"
 requires-python = ">=3.13,<3.14"
-dependencies = ["pygame>=2.6.1"]
+dependencies = [
+    "gymnasium>=1.0",
+    "pygame>=2.6.1",
+]
 
 [dependency-groups]
 dev = ["pytest>=8"]
